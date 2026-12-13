@@ -571,10 +571,10 @@ private struct ShortcutRow: View {
         .onHover { hovering = $0 }
         .onTapGesture { recording ? recorder.stop() : recorder.start(action) }
         .contextMenu {
-            Button("Change Shortcut") { recorder.start(action) }
-            Button("Remove Shortcut") { keys.clear(action) }
+            Button(menuText("Change Shortcut")) { recorder.start(action) }
+            Button(menuText("Remove Shortcut")) { keys.clear(action) }
                 .disabled(keys.combos(action).isEmpty)
-            Button("Restore Default (\(action.defaults.map(\.display).joined(separator: ", ")))") { keys.reset(action) }
+            Button(menuText("Restore Default (\(action.defaults.map(\.display).joined(separator: ", ")))")) { keys.reset(action) }
                 .disabled(!keys.isChanged(action))
         }
     }

@@ -241,114 +241,114 @@ struct EditroomApp: App {
         .windowToolbarStyle(.unified(showsTitle: false))
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("About Editroom") { AboutPanel.show() }
-                Button("Check for Updates…") { Updates.shared.check() }
+                Button(menuText("About Editroom")) { AboutPanel.show() }
+                Button(menuText("Check for Updates…")) { Updates.shared.check() }
             }
             CommandGroup(replacing: .newItem) {
-                Button("New") { model.newProject() }.keyboardShortcut(keys.menu(.new))
-                Button("Open…") { model.openProject() }.keyboardShortcut(keys.menu(.open))
-                Menu("Open Recent") {
+                Button(menuText("New")) { model.newProject() }.keyboardShortcut(keys.menu(.new))
+                Button(menuText("Open…")) { model.openProject() }.keyboardShortcut(keys.menu(.open))
+                Menu(menuText("Open Recent")) {
                     ForEach(model.recentProjects, id: \.self) { url in
                         Button(url.deletingPathExtension().lastPathComponent) { model.openRecent(url) }
                     }
                     if !model.recentProjects.isEmpty { Divider() }
-                    Button("Clear Menu") { model.clearRecents() }
+                    Button(menuText("Clear Menu")) { model.clearRecents() }
                         .disabled(model.recentProjects.isEmpty)
                 }
                 Divider()
-                Button("Save") { model.save() }.keyboardShortcut(keys.menu(.save))
-                Button("Save As…") { model.saveAs() }.keyboardShortcut(keys.menu(.saveAs))
+                Button(menuText("Save")) { model.save() }.keyboardShortcut(keys.menu(.save))
+                Button(menuText("Save As…")) { model.saveAs() }.keyboardShortcut(keys.menu(.saveAs))
                 Divider()
-                Button("Import Media…") { model.showImportPanel() }.keyboardShortcut(keys.menu(.importMedia))
-                Button("Export…") { model.showExport = true }.keyboardShortcut(keys.menu(.export))
+                Button(menuText("Import Media…")) { model.showImportPanel() }.keyboardShortcut(keys.menu(.importMedia))
+                Button(menuText("Export…")) { model.showExport = true }.keyboardShortcut(keys.menu(.export))
                 Divider()
                 // Always on: with Settings in front it closes Settings.
-                Button("Close") { workspace.closeActive() }.keyboardShortcut(keys.menu(.closeTab))
+                Button(menuText("Close")) { workspace.closeActive() }.keyboardShortcut(keys.menu(.closeTab))
             }
             CommandGroup(replacing: .undoRedo) {
-                Button("Undo") { model.undo() }.keyboardShortcut(keys.menu(.undo))
-                Button("Redo") { model.redo() }.keyboardShortcut(keys.menu(.redo))
+                Button(menuText("Undo")) { model.undo() }.keyboardShortcut(keys.menu(.undo))
+                Button(menuText("Redo")) { model.redo() }.keyboardShortcut(keys.menu(.redo))
             }
-            CommandMenu("Clip") {
-                Button("Split at Playhead") { model.splitAtPlayhead() }.keyboardShortcut(keys.menu(.split))
-                Button("Add Dissolve") { model.addTransitionAtPlayhead() }.keyboardShortcut(keys.menu(.addDissolve))
+            CommandMenu(menuText("Clip")) {
+                Button(menuText("Split at Playhead")) { model.splitAtPlayhead() }.keyboardShortcut(keys.menu(.split))
+                Button(menuText("Add Dissolve")) { model.addTransitionAtPlayhead() }.keyboardShortcut(keys.menu(.addDissolve))
                     .disabled(!model.canAddDissolve)
-                Button("Even Out Audio Levels") { model.evenOutLevels() }
-                Button("Detach Audio") { model.detachAudio() }.keyboardShortcut(keys.menu(.detachAudio))
+                Button(menuText("Even Out Audio Levels")) { model.evenOutLevels() }
+                Button(menuText("Detach Audio")) { model.detachAudio() }.keyboardShortcut(keys.menu(.detachAudio))
                     .disabled(!model.selectionIsLinked)
-                Button("Duplicate") { model.duplicateSelection() }.keyboardShortcut(keys.menu(.duplicate))
+                Button(menuText("Duplicate")) { model.duplicateSelection() }.keyboardShortcut(keys.menu(.duplicate))
                     .disabled(!model.canDuplicate)
-                Button("Freeze Frame") { model.freezeFrame() }.keyboardShortcut(keys.menu(.freezeFrame))
+                Button(menuText("Freeze Frame")) { model.freezeFrame() }.keyboardShortcut(keys.menu(.freezeFrame))
                     .disabled(!model.canFreezeFrame)
-                Button("Reverse") { model.reverseSelection() }.keyboardShortcut(keys.menu(.reverse))
+                Button(menuText("Reverse")) { model.reverseSelection() }.keyboardShortcut(keys.menu(.reverse))
                     .disabled(!model.canReverse)
                 Divider()
-                Button("Copy Properties") { model.copyProperties() }
+                Button(menuText("Copy Properties")) { model.copyProperties() }
                     .keyboardShortcut(keys.menu(.copyProperties))
                     .disabled(!model.canCopyProperties)
-                Button("Paste Properties") { model.pasteProperties() }
+                Button(menuText("Paste Properties")) { model.pasteProperties() }
                     .keyboardShortcut(keys.menu(.pasteProperties))
                     .disabled(!model.canPasteProperties)
-                Button("Copy Grade") { model.copyGrade() }
+                Button(menuText("Copy Grade")) { model.copyGrade() }
                     .keyboardShortcut(keys.menu(.copyGrade))
                     .disabled(!model.canCopyGrade)
-                Button("Paste Grade") { model.pasteGrade() }
+                Button(menuText("Paste Grade")) { model.pasteGrade() }
                     .keyboardShortcut(keys.menu(.pasteGrade))
                     .disabled(!model.canPasteGrade)
                 Divider()
-                Button("Match Sequence to Clip") { if let a = model.matchableAsset { model.matchSequence(to: a) } }
+                Button(menuText("Match Sequence to Clip")) { if let a = model.matchableAsset { model.matchSequence(to: a) } }
                     .disabled(model.matchableAsset.map { model.sequenceMatches($0) } ?? true)
-                Button("Reveal in Media") { model.revealInMedia() }.keyboardShortcut(keys.menu(.revealInMedia))
+                Button(menuText("Reveal in Media")) { model.revealInMedia() }.keyboardShortcut(keys.menu(.revealInMedia))
                     .disabled(model.revealableAsset == nil)
                 Divider()
-                Button("Delete") { model.deleteSelected() }.keyboardShortcut(keys.menu(.delete))
+                Button(menuText("Delete")) { model.deleteSelected() }.keyboardShortcut(keys.menu(.delete))
                     .disabled(!model.canDeleteSelected)
-                Button("Ripple Delete") { model.deleteSelected(ripple: true) }.keyboardShortcut(keys.menu(.rippleDelete))
+                Button(menuText("Ripple Delete")) { model.deleteSelected(ripple: true) }.keyboardShortcut(keys.menu(.rippleDelete))
                     .disabled(!model.canDeleteSelected)
-                Button("Ripple Trim Start to Playhead") { model.rippleTrim(head: true) }.keyboardShortcut(keys.menu(.rippleTrimStart))
+                Button(menuText("Ripple Trim Start to Playhead")) { model.rippleTrim(head: true) }.keyboardShortcut(keys.menu(.rippleTrimStart))
                     .disabled(!model.canRippleTrim)
-                Button("Ripple Trim End to Playhead") { model.rippleTrim(head: false) }.keyboardShortcut(keys.menu(.rippleTrimEnd))
+                Button(menuText("Ripple Trim End to Playhead")) { model.rippleTrim(head: false) }.keyboardShortcut(keys.menu(.rippleTrimEnd))
                     .disabled(!model.canRippleTrim)
-                Button("Close All Gaps") { model.closeAllGaps() }
+                Button(menuText("Close All Gaps")) { model.closeAllGaps() }
                 Divider()
-                Button("Add Text") { model.addAtPlayhead(.text) }.keyboardShortcut(keys.menu(.addText))
-                Button("Add Solid") { model.addAtPlayhead(.solid) }
-                Button(model.captionsMenuTitle) { model.captionsFromMenu() }
+                Button(menuText("Add Text")) { model.addAtPlayhead(.text) }.keyboardShortcut(keys.menu(.addText))
+                Button(menuText("Add Solid")) { model.addAtPlayhead(.solid) }
+                Button(menuText(dynamic: model.captionsMenuTitle)) { model.captionsFromMenu() }
                     .disabled(!model.canCaption)
                 Divider()
-                Button("Add Video Track") { model.addTrack(.video) }
-                Button("Add Audio Track") { model.addTrack(.audio) }
+                Button(menuText("Add Video Track")) { model.addTrack(.video) }
+                Button(menuText("Add Audio Track")) { model.addTrack(.audio) }
             }
             // Plain-key shortcuts (M, I, O, ⇧X) are run by the editor window first (KeyCommands), and
             // typed as text in a text field.
-            CommandMenu("Mark") {
-                Button("Add Marker") { model.addMarker() }.keyboardShortcut(keys.menu(.addMarker))
-                Button("Clear All Markers") { model.clearMarkers() }
+            CommandMenu(menuText("Mark")) {
+                Button(menuText("Add Marker")) { model.addMarker() }.keyboardShortcut(keys.menu(.addMarker))
+                Button(menuText("Clear All Markers")) { model.clearMarkers() }
                     .disabled((model.project.markers ?? []).isEmpty)
                 Divider()
-                Button("Set In") { model.setInPoint() }.keyboardShortcut(keys.menu(.setIn))
-                Button("Set Out") { model.setOutPoint() }.keyboardShortcut(keys.menu(.setOut))
-                Button("Clear In and Out") { model.clearRange() }.keyboardShortcut(keys.menu(.clearInOut))
+                Button(menuText("Set In")) { model.setInPoint() }.keyboardShortcut(keys.menu(.setIn))
+                Button(menuText("Set Out")) { model.setOutPoint() }.keyboardShortcut(keys.menu(.setOut))
+                Button(menuText("Clear In and Out")) { model.clearRange() }.keyboardShortcut(keys.menu(.clearInOut))
                     .disabled(model.project.inPoint == nil && model.project.outPoint == nil)
             }
             CommandGroup(after: .toolbar) {
-                Button("Zoom In") { model.zoom(by: 1.4) }.keyboardShortcut(keys.menu(.zoomIn))
-                Button("Zoom Out") { model.zoom(by: 1 / 1.4) }.keyboardShortcut(keys.menu(.zoomOut))
-                Button("Zoom to Fit") { model.zoomToFit() }.keyboardShortcut(keys.menu(.zoomToFit))
+                Button(menuText("Zoom In")) { model.zoom(by: 1.4) }.keyboardShortcut(keys.menu(.zoomIn))
+                Button(menuText("Zoom Out")) { model.zoom(by: 1 / 1.4) }.keyboardShortcut(keys.menu(.zoomOut))
+                Button(menuText("Zoom to Fit")) { model.zoomToFit() }.keyboardShortcut(keys.menu(.zoomToFit))
                 Divider()
                 // The timeline toolbar's toggles, in the same order, ticked when on. Typing in a text
                 // field keeps these single keys (see KeyCommands); macOS puts Enter Full Screen after
                 // them, and MenuCleanup keeps a line above it.
-                Toggle("Filmstrips", isOn: bind(\.thumbnails))
-                Toggle("Snapping", isOn: bind(\.snapping)).keyboardShortcut(keys.menu(.snapping))
-                Toggle("Sticky Edges", isOn: bind(\.sticky)).keyboardShortcut(keys.menu(.sticky))
-                Toggle("Skimming", isOn: bind(\.skimming)).keyboardShortcut(keys.menu(.skimming))
-                Toggle("Audio Scrubbing", isOn: bind(\.audioScrub)).keyboardShortcut(keys.menu(.audioScrubbing))
+                Toggle(menuText("Filmstrips"), isOn: bind(\.thumbnails))
+                Toggle(menuText("Snapping"), isOn: bind(\.snapping)).keyboardShortcut(keys.menu(.snapping))
+                Toggle(menuText("Sticky Edges"), isOn: bind(\.sticky)).keyboardShortcut(keys.menu(.sticky))
+                Toggle(menuText("Skimming"), isOn: bind(\.skimming)).keyboardShortcut(keys.menu(.skimming))
+                Toggle(menuText("Audio Scrubbing"), isOn: bind(\.audioScrub)).keyboardShortcut(keys.menu(.audioScrubbing))
             }
             CommandGroup(before: .windowArrangement) {
-                Button("Show Previous Tab") { workspace.selectPrevious() }.keyboardShortcut(keys.menu(.previousTab))
+                Button(menuText("Show Previous Tab")) { workspace.selectPrevious() }.keyboardShortcut(keys.menu(.previousTab))
                     .disabled(workspace.tabs.count < 2)
-                Button("Show Next Tab") { workspace.selectNext() }.keyboardShortcut(keys.menu(.nextTab))
+                Button(menuText("Show Next Tab")) { workspace.selectNext() }.keyboardShortcut(keys.menu(.nextTab))
                     .disabled(workspace.tabs.count < 2)
                 Divider()
             }
