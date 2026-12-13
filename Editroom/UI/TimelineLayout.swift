@@ -67,13 +67,14 @@ struct TimelineLayout {
     }
 }
 
-/// NSMenuItem that runs a closure.
+/// NSMenuItem that runs a closure. Its title is looked up in Menus.xcstrings, so right-click menus
+/// show in Spanish on a Mac set to Spanish; a title that isn't there shows as written.
 final class ActionItem: NSMenuItem {
     private let handler: () -> Void
 
     init(_ title: String, enabled: Bool = true, checked: Bool = false, _ handler: @escaping () -> Void) {
         self.handler = handler
-        super.init(title: title, action: #selector(fire), keyEquivalent: "")
+        super.init(title: menuText(dynamic: title), action: #selector(fire), keyEquivalent: "")
         target = self
         isEnabled = enabled
         state = checked ? .on : .off

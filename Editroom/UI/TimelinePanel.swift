@@ -539,9 +539,9 @@ struct CaptionHeader: View {
         .onTapGesture { model.focusCaptions() }
         .help("Captions: click for their style")
         .contextMenu {
-            Button(track.hidden ? "Show Captions" : "Hide Captions") { model.setCaptionsHidden(!track.hidden) }
+            Button(track.hidden ? menuText("Show Captions") : menuText("Hide Captions")) { model.setCaptionsHidden(!track.hidden) }
             Divider()
-            Button("Delete Caption Track") { model.removeCaptionTrack() }
+            Button(menuText("Delete Caption Track")) { model.removeCaptionTrack() }
         }
     }
 }
@@ -672,13 +672,13 @@ struct TrackHeader: View {
         .background(Theme.panel)
         .overlay(Hairline(), alignment: .bottom)
         .contextMenu {
-            Button(name.isEmpty ? "Name Track…" : "Rename Track…") { rename() }
-            if !name.isEmpty { Button("Clear Name") { update { $0.name = nil } } }
+            Button(name.isEmpty ? menuText("Name Track…") : menuText("Rename Track…")) { rename() }
+            if !name.isEmpty { Button(menuText("Clear Name")) { update { $0.name = nil } } }
             Divider()
             if track.kind == .audio {
                 let others = model.project.audioTracks.enumerated().filter { $0.element.id != track.id }
-                Menu("Duck Under") {
-                    Toggle("None", isOn: Binding(get: { track.duckUnder == nil }, set: { _ in model.duck(track.id, under: nil) }))
+                Menu(menuText("Duck Under")) {
+                    Toggle(menuText("None"), isOn: Binding(get: { track.duckUnder == nil }, set: { _ in model.duck(track.id, under: nil) }))
                     Divider()
                     ForEach(others, id: \.element.id) { item in
                         Toggle("A\(item.offset + 1)" + (item.element.name.map { "  \($0)" } ?? ""),
@@ -687,17 +687,17 @@ struct TrackHeader: View {
                     }
                     Divider()
                     ForEach([-6.0, -12, -18, -24], id: \.self) { db in
-                        Toggle("Down \(Int(-db)) dB", isOn: Binding(get: { abs(track.duckDB - db) < 0.01 },
+                        Toggle(menuText("Down \(Int(-db)) dB"), isOn: Binding(get: { abs(track.duckDB - db) < 0.01 },
                                                                     set: { _ in model.duck(track.id, under: track.duckUnder, amount: db) }))
                     }
                 }
                 Divider()
             }
-            Button("Add Video Track") { model.addTrack(.video) }
-            Button("Add Audio Track") { model.addTrack(.audio) }
+            Button(menuText("Add Video Track")) { model.addTrack(.video) }
+            Button(menuText("Add Audio Track")) { model.addTrack(.audio) }
             if canDelete {
                 Divider()
-                Button("Delete Track") { model.removeTrack(track.id) }
+                Button(menuText("Delete Track")) { model.removeTrack(track.id) }
             }
         }
     }

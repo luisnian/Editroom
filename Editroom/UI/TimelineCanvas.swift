@@ -1181,7 +1181,7 @@ final class TimelineCanvas: NSView {
                 menu.addItem(ActionItem(!h.clip.isReversed ? "Reverse" : "Play Forwards", enabled: !h.clip.isFreeze) { model.reverseSelection() })
             }
             if h.clip.playsSource {
-                let speed = NSMenuItem(title: "Speed", action: nil, keyEquivalent: "")
+                let speed = NSMenuItem(title: menuText("Speed"), action: nil, keyEquivalent: "")
                 let sub = NSMenu()
                 sub.autoenablesItems = false
                 for pct in [25, 50, 100, 200, 400, 800, 1600, 3000] {
@@ -1194,7 +1194,7 @@ final class TimelineCanvas: NSView {
             if h.clip.kind != .audio {
                 let project = model.project
                 func transitionMenu(_ title: String, into clip: Clip) -> NSMenuItem {
-                    let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+                    let item = NSMenuItem(title: menuText(dynamic: title), action: nil, keyEquivalent: "")
                     let sub = NSMenu()
                     sub.autoenablesItems = false
                     sub.addItem(ActionItem("None", checked: clip.transitionIn == nil) { model.setTransition(into: clip.id, nil) })
@@ -1235,11 +1235,11 @@ final class TimelineCanvas: NSView {
             menu.addItem(.separator())
             let groups = Set(model.project.clips.filter { model.selection.contains($0.id) }.map { $0.linkID ?? $0.id }).count
             menu.addItem(ActionItem("Copy Properties", enabled: model.canCopyProperties) { model.copyProperties() })
-            menu.addItem(ActionItem(groups > 1 ? "Paste Properties to \(groups) Clips" : "Paste Properties", enabled: model.canPasteProperties) { model.pasteProperties() })
+            menu.addItem(ActionItem(groups > 1 ? menuText("Paste Properties to \(groups) Clips") : "Paste Properties", enabled: model.canPasteProperties) { model.pasteProperties() })
             if h.clip.kind != .audio {
                 menu.addItem(ActionItem("Copy Grade", enabled: model.canCopyGrade) { model.copyGrade() })
                 let count = model.project.clips.filter { model.selection.contains($0.id) && $0.kind != .audio }.count
-                menu.addItem(ActionItem(count > 1 ? "Paste Grade to \(count) Clips" : "Paste Grade", enabled: model.canPasteGrade) { model.pasteGrade() })
+                menu.addItem(ActionItem(count > 1 ? menuText("Paste Grade to \(count) Clips") : "Paste Grade", enabled: model.canPasteGrade) { model.pasteGrade() })
             }
             if h.clip.kind == .video, let asset = model.project.asset(h.clip.assetID ?? UUID()) {
                 menu.addItem(.separator())

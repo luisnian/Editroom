@@ -241,13 +241,13 @@ struct LibraryView: View {
 extension LibraryView {
     /// The Media panel's own menu: add a text or solid at the playhead, import, and List or Thumbnails.
     @ViewBuilder var panelMenu: some View {
-        Button("Add Text") { model.addAtPlayhead(.text) }
-        Button("Add Solid") { model.addAtPlayhead(.solid) }
-        Button("Import Media…") { model.showImportPanel() }
+        Button(menuText("Add Text")) { model.addAtPlayhead(.text) }
+        Button(menuText("Add Solid")) { model.addAtPlayhead(.solid) }
+        Button(menuText("Import Media…")) { model.showImportPanel() }
             .keyboardShortcut("i", modifiers: .command)
         Divider()
-        Picker("View as", selection: $layout) {
-            ForEach(MediaLayout.allCases) { Text($0.name).tag($0) }
+        Picker(menuText("View as"), selection: $layout) {
+            ForEach(MediaLayout.allCases) { Text(menuText(dynamic: $0.name)).tag($0) }
         }
         .pickerStyle(.inline)
     }
@@ -429,28 +429,28 @@ private struct AssetActions: ViewModifier {
             }
             .contextMenu {
                 if offline {
-                    Button("Locate…") { model.locate(asset.id) }
+                    Button(menuText("Locate…")) { model.locate(asset.id) }
                     Divider()
                 }
-                Button("Add to Timeline") { model.addAtPlayhead(.asset(asset.id)) }
+                Button(menuText("Add to Timeline")) { model.addAtPlayhead(.asset(asset.id)) }
                 if asset.kind == .video {
-                    Button("Match Sequence to Clip") { model.matchSequence(to: asset) }
+                    Button(menuText("Match Sequence to Clip")) { model.matchSequence(to: asset) }
                         .disabled(matchesSequence)
                 }
-                Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: asset.path)]) }
+                Button(menuText("Show in Finder")) { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: asset.path)]) }
                 if !offline {
                     // Normally automatic (when Editroom comes back to the front); this is for being sure.
                     let ids = picked && pickedCount > 1 ? model.mediaSelection : [asset.id]
-                    Button(ids.count > 1 ? "Reload \(ids.count) Items from Disk" : "Reload from Disk") {
+                    Button(ids.count > 1 ? menuText("Reload \(ids.count) Items from Disk") : menuText("Reload from Disk")) {
                         Task { await model.reloadMedia(ids) }
                     }
                 }
                 Divider()
                 // The picked items when this is one of them; otherwise just this one.
                 if picked, pickedCount > 1 {
-                    Button("Delete \(pickedCount) Items") { model.deleteSelected() }
+                    Button(menuText("Delete \(pickedCount) Items")) { model.deleteSelected() }
                 } else {
-                    Button("Delete") { model.removeAssets([asset.id]) }
+                    Button(menuText("Delete")) { model.removeAssets([asset.id]) }
                 }
             }
     }
@@ -635,20 +635,20 @@ private struct FolderActions: ViewModifier {
             .onTapGesture(count: 2) { open() }
             .contextMenu {
                 if missing, let root {
-                    Button("Locate…") { model.locateFolder(root.id) }
+                    Button(menuText("Locate…")) { model.locateFolder(root.id) }
                     Divider()
                 }
-                Button("Open") { open() }
+                Button(menuText("Open")) { open() }
                 if !missing {
-                    Button("Reload Folder from Disk") { Task { await model.reloadFolder(folder) } }
-                    Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: folder)]) }
+                    Button(menuText("Reload Folder from Disk")) { Task { await model.reloadFolder(folder) } }
+                    Button(menuText("Show in Finder")) { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: folder)]) }
                 }
                 Divider()
                 // The picked folders and items when this is one of them; otherwise just this folder.
                 if picked, pickedCount > 1 {
-                    Button("Delete \(pickedCount) Items") { model.deleteSelected() }
+                    Button(menuText("Delete \(pickedCount) Items")) { model.deleteSelected() }
                 } else {
-                    Button("Delete Folder") { model.removeFolder(folder) }
+                    Button(menuText("Delete Folder")) { model.removeFolder(folder) }
                 }
             }
             .help(missing ? "\(tree.name(folder)) can't be found. Right-click to locate it."
@@ -918,7 +918,7 @@ private struct IncomingActions: ViewModifier {
     func body(content: Content) -> some View {
         content.contextMenu {
             let ids = model.incomingSelection.contains(id) ? model.incomingSelection : [id]
-            Button(ids.count > 1 ? "Cancel \(ids.count) Imports" : "Cancel Import") { model.cancelIncoming(ids) }
+            Button(ids.count > 1 ? menuText("Cancel \(ids.count) Imports") : menuText("Cancel Import")) { model.cancelIncoming(ids) }
         }
     }
 }

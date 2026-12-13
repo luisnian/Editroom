@@ -174,8 +174,8 @@ private struct TabItem: View {
         .onHover { hovering = $0 }
         .help(model.openPath ?? model.title)
         .contextMenu {
-            Button("Close Tab", action: close)
-            if let closeOthers { Button("Close Other Tabs", action: closeOthers) }
+            Button(menuText("Close Tab"), action: close)
+            if let closeOthers { Button(menuText("Close Other Tabs"), action: closeOthers) }
         }
         .animation(.easeOut(duration: 0.1), value: hovering)
     }
