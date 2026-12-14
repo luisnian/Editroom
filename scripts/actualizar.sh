@@ -114,10 +114,18 @@ NUEVA="$TRABAJO/DerivedData/Build/Products/Release/$APP.app"
 codesign --force --deep --sign - "$NUEVA"
 VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$NUEVA/Contents/Info.plist")
 
-# Con Editroom abierto no se sustituye: se espera a que lo cierres.
-if pgrep -xq "$APP"; then
+# Con Editroom abierto no se sustituye: se espera a que lo cierres. No cuenta `Editroom --mcp`, el puente que
+# Claude Desktop deja en marcha para usar Editroom: no es la app abierta y puede seguir mientras se instala.
+abierto() {
+  local pid
+  for pid in $(pgrep -x "$APP"); do
+    [[ "$(ps -o args= -p "$pid")" == *--mcp* ]] || return 0
+  done
+  return 1
+}
+if abierto; then
   aviso "Editroom $VERSION está listo: se instalará cuando cierres Editroom."
-  while pgrep -xq "$APP"; do sleep 30; done
+  while abierto; do sleep 30; done
 fi
 
 rm -rf "$DESTINO.nueva"
