@@ -20,6 +20,8 @@ final class Updates: ObservableObject {
     /// Started a moment after launch, so a first-run prompt never holds up the editor window.
     func start() {
         guard active, updater == nil else { return }
+        // A build with no feed (scripts/actualizar.sh removes it) doesn't check: Sparkle would only show an error.
+        guard Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil else { return }
         let u = SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: driver, delegate: delegate)
         driver.updater = u
         do { try u.start() } catch { NSLog("Sparkle didn't start: \(error)"); return }
